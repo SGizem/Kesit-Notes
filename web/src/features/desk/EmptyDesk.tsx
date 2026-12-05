@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CaretDown, Warning } from '@phosphor-icons/react';
+import { CaretDown, PuzzlePiece, Warning, X } from '@phosphor-icons/react';
 import { BRAND } from '../../lib/brand';
 
 /** Boş masa, ürünün nasıl kullanıldığını gösterir: seç → sağ tık → kaydet. */
@@ -44,7 +44,59 @@ export function EmptyDesk() {
     );
 }
 
+const HIDE_NOTE_KEY = 'kesit-eklenti-notu-gizli';
+
+/** Eklenti yokken: yayındaki sitede ziyaretçiye sakin bir not, yerelde geliştirici için kurulum adımları. */
 export function ExtensionBanner() {
+    return import.meta.env.DEV ? <DevExtensionBanner /> : <ExtensionNote />;
+}
+
+function ExtensionNote() {
+    const [hidden, setHidden] = useState(() => {
+        try {
+            return localStorage.getItem(HIDE_NOTE_KEY) === '1';
+        } catch {
+            return false;
+        }
+    });
+    if (hidden) return null;
+
+    const hide = () => {
+        setHidden(true);
+        try {
+            localStorage.setItem(HIDE_NOTE_KEY, '1');
+        } catch {
+            /* gizli pencere vb.: yalnızca bu açılışta gizlenir */
+        }
+    };
+
+    return (
+        <div className="note">
+            <PuzzlePiece size={18} weight="bold" className="note__icon" />
+            <p className="note__text">
+                {BRAND.extensionStore ? (
+                    <>
+                        Sayfalarda sağ tıkla kaydetmek için{' '}
+                        <a href={BRAND.extensionStore} target="_blank" rel="noreferrer">
+                            {BRAND.name} eklentisini kur
+                        </a>
+                        .
+                    </>
+                ) : (
+                    <>
+                        <b>Sağ tıkla kaydetme</b> için tarayıcı eklentisi yakında. Şimdilik aşağıdaki kutuya
+                        yazıp yapıştırarak kesit alabilirsin.
+                    </>
+                )}
+            </p>
+            <button className="note__close" onClick={hide} aria-label="Notu kapat">
+                <X size={16} weight="bold" />
+            </button>
+        </div>
+    );
+}
+
+function DevExtensionBanner() {
     const [open, setOpen] = useState(false);
     return (
         <div className="banner">

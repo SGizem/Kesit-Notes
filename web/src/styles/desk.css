@@ -96,6 +96,45 @@
     background: rgba(0, 0, 0, 0.25);
 }
 
+/* Eklenti notu (yayındaki site): uyarı değil, bilgi */
+.note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 10px 12px 10px 16px;
+    border: var(--bw) solid var(--rule-soft);
+    border-left: 6px solid var(--hi);
+    color: var(--ink-2);
+}
+.note__icon {
+    flex: none;
+    color: var(--ink);
+}
+.note__text {
+    flex: 1;
+    font-size: 14px;
+}
+.note__text b {
+    color: var(--ink);
+}
+.note__text a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.note__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: var(--ink-3);
+}
+.note__close:hover {
+    color: var(--ink);
+}
+
 /* Hızlı kayıt */
 .quick {
     display: flex;

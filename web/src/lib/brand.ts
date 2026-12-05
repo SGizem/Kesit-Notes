@@ -4,6 +4,8 @@ export const BRAND = {
     tagline: 'altını çizdiğin her şey',
     /** Sorular ve geri bildirim (gizlilik sayfası, mağaza ilanı). */
     support: 'https://github.com/SGizem/Kesit-Notes/issues',
+    /** Eklentinin mağaza sayfası. Boşken yayındaki sitede "yakında" yazar; yayımlanınca buraya yaz. */
+    extensionStore: '',
 } as const;
 
 /**
