@@ -64,4 +64,4 @@ if (leftovers.length) {
 // Windows'ta Git'in GNU tar'ı zip yazamaz, sistemdekini kullan.
 const tar = process.platform === 'win32' ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
 execFileSync(tar, ['-a', '-c', '-f', 'dist-extension.zip', '-C', 'dist-extension', ...readdirSync(out)], { cwd: root, stdio: 'inherit' });
-console.log(`Hazır: ${manifest.name} ${manifest.version} → ${appUrl}\n  ${out}\n  ${zip}`);
+console.log(`Hazır: Kesit ${manifest.version} → ${appUrl}\n  ${out}\n  ${zip}`);

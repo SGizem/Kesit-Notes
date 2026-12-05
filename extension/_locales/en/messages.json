@@ -1,0 +1,5 @@
+{
+    "name": { "message": "Kesit" },
+    "description": { "message": "Underline a sentence, right-click, save. Keep it with its source and context." },
+    "commandSave": { "message": "Save the selected text to Kesit" }
+}

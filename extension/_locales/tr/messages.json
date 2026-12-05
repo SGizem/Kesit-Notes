@@ -1,0 +1,5 @@
+{
+    "name": { "message": "Kesit" },
+    "description": { "message": "Bir cümlenin altını çiz, sağ tıkla, kaydet. Kaynağı ve bağlamıyla birlikte." },
+    "commandSave": { "message": "Seçili metni Kesit'e kaydet" }
+}
