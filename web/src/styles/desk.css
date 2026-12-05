@@ -123,6 +123,14 @@
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+.note__action {
+    margin-top: 8px;
+}
+.note__hint {
+    margin-top: 4px;
+    color: var(--ink-3);
+    font-size: 13px;
+}
 .note__close {
     flex: none;
     display: grid;

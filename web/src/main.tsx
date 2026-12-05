@@ -22,6 +22,9 @@ import './styles/welcome.css';
 import { Shell } from './components/Shell';
 import { DeskPage } from './features/desk/DeskPage';
 import { PrivacyPage } from './features/legal/PrivacyPage';
+import { SharePage } from './features/share/SharePage';
+// "Ana ekrana ekle" olayı sayfa açılır açılmaz gelebilir; dinleyici erkenden kurulsun.
+import './lib/device';
 import { startBridge } from './bridge/extensionBridge';
 import { openAccountDb } from './db/db';
 import { startSync } from './sync/sync';
@@ -77,6 +80,7 @@ const appRoutes: RouteObject[] = [
             { path: 'dosyalar', element: <FilesPage /> },
             { path: 'dosyalar/:fileId', element: <FilesPage /> },
             { path: 'gizlilik', element: <PrivacyPage /> },
+            { path: 'paylas', element: <SharePage /> },
             ...(FEATURES.sor
                 ? [
                       { path: 'sor', element: <AskPage /> },
@@ -107,6 +111,12 @@ const publicRoutes: RouteObject[] = [
 ];
 
 startAuth();
+
+// Telefona kurulabilmesi ve internetsiz açılabilmesi için (bkz. public/sw.js). Geliştirirken kapalı:
+// eski dosyaları sunup değişiklikleri gizlemesin.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
 
 function App() {
     const auth = useAuth();

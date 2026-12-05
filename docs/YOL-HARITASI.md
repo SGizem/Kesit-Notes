@@ -98,7 +98,7 @@ NewProjects/
 | **5a** | Yayına alma: Vercel + Edge Add-ons (ücretsiz) | ✅ Yayında (site: kesit-notes.vercel.app, eklenti: Edge Add-ons, 5 Aralık 2026) |
 | **5b** | Tanıtım sayfası + Google ile giriş (hesap başına ayrı veri) | 🔧 Hazır, Supabase kurulumu bekliyor |
 | **5c** | Cihazlar arası senkron (isteğe bağlı) | ✅ Yayında |
-| **5d** | Telefondan kesit alma: siteyi kurulabilir yapma, Android'de Paylaş → Kesit | ⏳ Sıradaki |
+| **5d** | Telefondan kesit alma: siteyi kurulabilir yapma, Android'de Paylaş → Kesit | 🔧 Hazır, telefonda deneme bekliyor |
 
 ### Faz 1'de biten
 - **Eklenti:** Seçili metin, görsel, bağlantı ve sayfa sağ tıkla kaydediliyor. Kısayol `Alt+Shift+K`. Text-fragment bağlantısı ve bağlam paragrafı da saklanıyor. Sayfada çıkan kart üzerinden yorum ve renk eklenebiliyor. Uygulama kapalıyken kesitler kuyrukta bekliyor. Açılır pencerede son kesitler görünüyor.
@@ -180,3 +180,9 @@ Claude API ücretli olduğu için "Sor" artık varsayılan olarak **kullanıcın
 - **Veritabanı v5:** Var olan kayıtlar "eşitlenmedi" sayılır; eşitleme açılınca bir kez gönderilir. Yedek dosyasına ve sunucuya yerel alanlar (`dirty`, `lrev`) gitmez.
 - **Gizlilik sayfası** eşitlemeyi anlatacak şekilde güncellendi (yayından önce, sayfanın verdiği söz gereği).
 - **Doğrulama:** Sahte Supabase + aynı hesapla iki cihazla uçtan uca test 28/28: v4'ten geçişte veri kaybı yok, kapalıyken istek yok, iki cihazın kesitleri birleşiyor, yeni kesit ~3 sn'de gidiyor, silme diğer cihaza ulaşıyor, not eşitleniyor, çakışmada son değişiklik iki cihazda da kazanıyor, internetsizken alınan kesit bağlantı gelince gidiyor, kapatıp sunucu kopyasını silme, yetkisiz istek yok.
+
+### Faz 5d: telefondan kesit alma (5 Aralık 2026)
+
+- **Ne yapıldı:** Site telefona uygulama gibi kurulabiliyor: `web/public/manifest.webmanifest`, simgeler ve `web/public/sw.js`. Service worker sayfaları önce internetten alır, internet yoksa son kabuğu açar; yalnızca `/assets/` dosyalarını saklar. Android'de kurulan Kesit, Paylaş menüsünde çıkar (`share_target` → `/paylas`). Paylaşılan metin `web/src/lib/share.ts` ile ayıklanır: Chrome'un tırnaklı metni ve `#:~:text=` bağlantısı, `url` alanı, metnin sonundaki adres. Cümleye götüren bağlantı yoksa eklentideki gibi kurulur. Telefonda masadaki not ve boş masa adımları telefona göre değişir. Kurulabiliyorsa "Ana ekrana ekle" düğmesi çıkar.
+- **iPhone:** Safari, sitelerin Paylaş menüsüne girmesine izin vermiyor. iPhone'da kopyala → kutuya yapıştır yolu anlatılıyor.
+- **Doğrulama:** Telefon kimliğiyle 25 adımlı test geçti. Kapsamı: kurulabilirlik (Chromium kontrolü hatasız), dört paylaşım biçimi, boş paylaşım, çift kayıt olmaması, geri tuşu, girişsiz paylaşımın girişten sonra devam etmesi, internetsiz açılış, iPhone ve kurulu Android notları. Masaüstü eklenti notu da yeniden denendi.
