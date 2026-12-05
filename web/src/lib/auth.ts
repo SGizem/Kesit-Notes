@@ -4,8 +4,9 @@ import { clearExtensionMirror } from '../bridge/extensionBridge';
 import { deleteAccountDb } from '../db/db';
 
 /**
- * Oturum: Google ile giriş, Supabase Auth üzerinden. Kesitler, notlar ve dosyalar yine tarayıcıda
- * durur; Supabase'te yalnızca hesap (ad, e-posta, profil fotoğrafı adresi) tutulur.
+ * Oturum: Google ile giriş, Supabase Auth üzerinden. Kesitler, notlar ve dosyalar tarayıcıda durur;
+ * Supabase'te hesap (ad, e-posta, profil fotoğrafı adresi) tutulur. Kullanıcı "Cihazlar arası
+ * eşitle"yi açarsa kesitler ve notlar da Supabase'e gider (src/sync/sync.ts).
  *
  * Geliştirme/test kolaylığı: yalnızca `npm run dev` altında, localStorage 'kesit.dev-oturum' = '1'
  * ise "Geliştirici" hesabıyla girilir ve hesaplardan önceki "kesit" veritabanı kullanılır.
@@ -50,6 +51,9 @@ function supabase(): Promise<SupabaseClient> {
     );
     return client;
 }
+
+/** Eşitleme aynı oturumu kullanır (src/sync/sync.ts). */
+export const supabaseClient = supabase;
 
 const toAccount = (u: SbUser): Account => {
     const m = u.user_metadata ?? {};

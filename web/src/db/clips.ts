@@ -52,8 +52,9 @@ export async function removeTag(clip: Clip, tag: string) {
     await db.clips.update(clip.id, { tags: clip.tags.filter((t) => t !== tag), updatedAt: Date.now() });
 }
 
+/** tombstones da işleme dahil: silme, eşitleme açıksa diğer cihazlara da ulaşsın. */
 export async function deleteClip(id: string) {
-    await db.clips.delete(id);
+    await db.transaction('rw', db.clips, db.tombstones, () => db.clips.delete(id));
 }
 
 /**

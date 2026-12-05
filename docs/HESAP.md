@@ -53,6 +53,15 @@ Kullanıcı hesap menüsünden hesabını silebilsin diye Supabase'te bir kez ç
 
 Bu işlev yalnızca giriş yapmış kişinin **kendi** hesabını siler. Çalıştırılmazsa "Hesabımı sil" düğmesi "Hesap silinemedi" der ve hiçbir şeyi silmez.
 
+## 3c. Cihazlar arası eşitleme için tablo
+
+"Cihazlar arası eşitle" (hesap menüsünde, isteğe bağlı) kesitleri ve notları burada saklar. Bir kez çalıştırılır:
+
+1. Supabase → **SQL Editor** → **New query**.
+2. [`supabase/esitleme.sql`](../supabase/esitleme.sql) dosyasının tamamını yapıştır → **Run**. "Success. No rows returned" çıkmalı.
+
+Tablo (`kayitlar`) satır düzeyinde güvenlikle korunur: herkes yalnızca kendi kayıtlarını okur, yazma ve silme yalnızca iki sunucu işleviyle (`kayit_yaz`, `kayitlari_sil`) ve isteği yapanın kimliğiyle olur. Hesap silinince kayıtları da silinir. Çalıştırılmazsa eşitleme açıldığında menüde "Eşitlenemedi" yazar; başka hiçbir şey bozulmaz.
+
 ## 4. Uygulamaya anahtarları ver
 
 **Kendi bilgisayarında:** `web/.env.local` dosyası oluştur (git'e girmez):

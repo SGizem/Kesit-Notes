@@ -24,6 +24,7 @@ import { DeskPage } from './features/desk/DeskPage';
 import { PrivacyPage } from './features/legal/PrivacyPage';
 import { startBridge } from './bridge/extensionBridge';
 import { openAccountDb } from './db/db';
+import { startSync } from './sync/sync';
 import { startAuth, useAuth } from './lib/auth';
 import { toast } from './lib/toast';
 import { Landing } from './features/welcome/Landing';
@@ -120,6 +121,8 @@ function App() {
         void openAccountDb(accountId, dev).then(({ moved }) => {
             if (!alive) return;
             startBridge();
+            // Geliştirici hesabı Supabase'te yok; eşitleme yalnızca gerçek hesaplarda.
+            if (!dev) startSync(accountId);
             setReadyFor(accountId);
             if (moved) toast(`Bu tarayıcıdaki ${moved} kayıt hesabına taşındı`);
         });

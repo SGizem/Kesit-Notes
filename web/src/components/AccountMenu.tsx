@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, SignOut, Trash } from '@phosphor-icons/react';
 import { deleteAccount, signOut, useAuth } from '../lib/auth';
 import { toast } from '../lib/toast';
+import { SyncToggle } from './SyncToggle';
 
 /**
  * Raydaki hesap düğmesi: adının baş harfi. Google profil fotoğrafını kullanmıyoruz;
@@ -32,7 +33,7 @@ export function AccountMenu() {
     const onDelete = async () => {
         const ok = window.confirm(
             'Hesabın kalıcı olarak silinsin mi?\n\n' +
-                'Hesap kaydın ve bu tarayıcıdaki bütün kesitlerin, notların ve dosyaların silinir. Bu geri alınamaz.\n\n' +
+                'Hesap kaydın, eşitleme açtıysan sunucudaki kopyan ve bu tarayıcıdaki bütün kesitlerin, notların ve dosyaların silinir. Bu geri alınamaz.\n\n' +
                 'Önce yedek almak istersen Vazgeç’e bas, sonra Ctrl+K → "Yedek indir".',
         );
         if (!ok) return;
@@ -55,6 +56,7 @@ export function AccountMenu() {
                 <div className="acct__pop" role="menu">
                     <p className="acct__name">{name}</p>
                     <p className="acct__mail mono">{email}</p>
+                    <SyncToggle dev={dev} />
                     <Link to="/gizlilik" className="acct__item" role="menuitem" onClick={() => setOpen(false)}>
                         <ShieldCheck size={16} weight="bold" /> Gizlilik
                     </Link>

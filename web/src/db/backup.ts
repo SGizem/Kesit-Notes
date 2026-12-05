@@ -1,4 +1,4 @@
-import { db, type Clip, type Note } from './db';
+import { db, withoutSyncFields, type Clip, type Note } from './db';
 import { downloadText, pickFile, today } from '../lib/download';
 import { mergeTags } from '../lib/tags';
 
@@ -9,7 +9,10 @@ import { mergeTags } from '../lib/tags';
 const FORMAT_VERSION = 1;
 
 export async function exportBackup() {
-    const [clips, notes] = await Promise.all([db.clips.toArray(), db.notes.toArray()]);
+    const [clips, notes] = await Promise.all([
+        db.clips.toArray().then((rs) => rs.map(withoutSyncFields)),
+        db.notes.toArray().then((rs) => rs.map(withoutSyncFields)),
+    ]);
     const data = { app: 'kesit', version: FORMAT_VERSION, exportedAt: new Date().toISOString(), clips, notes };
     downloadText(`kesit-yedek-${today()}.json`, JSON.stringify(data, null, 2), 'application/json');
     return { clips: clips.length, notes: notes.length };

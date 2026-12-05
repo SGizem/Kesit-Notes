@@ -97,7 +97,8 @@ NewProjects/
 | **4** | Kesit'e sor: kendi kesitlerin üzerinden kaynaklı sohbet. Ücretsiz yerel yapay zeka (Ollama / LM Studio), yoksa yapay zekasız mod; Claude isteğe bağlı | ⏸ Şimdilik kapalı |
 | **5a** | Yayına alma: Cloudflare Pages + Edge Add-ons (ücretsiz) | 🔧 Hazır, hesap adımları bekliyor |
 | **5b** | Tanıtım sayfası + Google ile giriş (hesap başına ayrı veri) | 🔧 Hazır, Supabase kurulumu bekliyor |
-| **5c** | Cihazlar arası senkron | ⏳ Sıradaki |
+| **5c** | Cihazlar arası senkron (isteğe bağlı) | 🔧 Hazır, Supabase'te tablo kurulumu bekliyor |
+| **5d** | Telefondan kesit alma: siteyi kurulabilir yapma, Android'de Paylaş → Kesit | ⏳ Sıradaki |
 
 ### Faz 1'de biten
 - **Eklenti:** Seçili metin, görsel, bağlantı ve sayfa sağ tıkla kaydediliyor. Kısayol `Alt+Shift+K`. Text-fragment bağlantısı ve bağlam paragrafı da saklanıyor. Sayfada çıkan kart üzerinden yorum ve renk eklenebiliyor. Uygulama kapalıyken kesitler kuyrukta bekliyor. Açılır pencerede son kesitler görünüyor.
@@ -171,3 +172,11 @@ Claude API ücretli olduğu için "Sor" artık varsayılan olarak **kullanıcın
 - **Doğrulama:** Supabase + Google taklit edilerek 27 adımlı test (giriş, yönlendirme, taşıma, iki hesabın birbirini görmemesi, çıkış, vazgeçme, gece, telefon); yayın derlemesiyle prova 12/12 (geliştirici kapısı yayında kapalı). Önceki testler yeniden geçti. Gerçek Google girişi, Supabase projesi kurulunca denenecek (`docs/HESAP.md`).
 - **Hesabımı sil (21 Ekim 2026):** Hesap menüsünde. Onaydan sonra Supabase'teki hesap kaydı (`supabase/hesap-silme.sql` içindeki `delete_my_account` işlevi, yalnızca kişinin kendi hesabı) ve bu tarayıcıdaki veritabanı silinir; eski veri bu hesaba taşındıysa o da silinir. Sunucu hata verirse hiçbir şey silinmez. Gizlilik sayfasına silme yolu ve iletişim (GitHub Issues) eklendi. Test: hesap testi 37/37.
 - **Yayında (21 Ekim 2026):** Kod GitHub'da (`SGizem/Kesit-Notes`). Site önce Cloudflare Pages'e (`kesit-notes.pages.dev`) kuruldu, ama `pages.dev` alan adının tamamı Türkiye'de engelli çıktı (sağlayıcı DNS'i engelleme sayfasına yönlendiriyor, doğrudan bağlantı da kesiliyor). Site bu yüzden Vercel'e taşındı: `https://kesit-notes.vercel.app` (`vercel.json`). `vercel.app`, `netlify.app` ve `github.io` aynı ağdan açılıyor.
+
+### Faz 5c: cihazlar arası eşitleme (5 Aralık 2026)
+- **Karar:** İsteğe bağlı, varsayılan kapalı (kullanıcı seçti). Ayar cihaz başına; hesap menüsünde "Cihazlar arası eşitle". Kapalıyken hiçbir istek gitmez, "yalnızca tarayıcında" sözü geçerli kalır. Dosyalar (PDF, Word…) şimdilik eşitlenmez: ücretsiz depolamayı hızla doldururlar.
+- **Nasıl çalışıyor:** Her cihaz kendi tarayıcı veritabanıyla çalışır (internetsiz de). Veritabanı kancaları (`web/src/db/db.ts` → `watchForSync`) her kesit/not yazışını "eşitlenmedi" (`dirty`, `lrev`) diye işaretler, her silmede bir iz (`tombstones`) bırakır; böylece hangi koddan yazılırsa yazılsın değişiklik kaçmaz. `web/src/sync/sync.ts` sunucudan son çekişten beri değişenleri çeker (`sira` imleci), sonra işaretlileri gönderir. Aynı kayıt iki cihazda değişirse son değişiklik kazanır. Tetikleyiciler: değişiklikten 3 sn sonra, uygulamaya dönünce, internet gelince, dakikada bir.
+- **Sunucu:** `supabase/esitleme.sql` → `kayitlar` tablosu (satır düzeyinde güvenlik; yazma yalnızca `kayit_yaz`, silme `kayitlari_sil` işleviyle). Hesap silinince kayıtlar da silinir. Kapatırken "sunucudaki kopya da silinsin mi?" sorulur.
+- **Veritabanı v5:** Var olan kayıtlar "eşitlenmedi" sayılır; eşitleme açılınca bir kez gönderilir. Yedek dosyasına ve sunucuya yerel alanlar (`dirty`, `lrev`) gitmez.
+- **Gizlilik sayfası** eşitlemeyi anlatacak şekilde güncellendi (yayından önce, sayfanın verdiği söz gereği).
+- **Doğrulama:** Sahte Supabase + aynı hesapla iki cihazla uçtan uca test 28/28: v4'ten geçişte veri kaybı yok, kapalıyken istek yok, iki cihazın kesitleri birleşiyor, yeni kesit ~3 sn'de gidiyor, silme diğer cihaza ulaşıyor, not eşitleniyor, çakışmada son değişiklik iki cihazda da kazanıyor, internetsizken alınan kesit bağlantı gelince gidiyor, kapatıp sunucu kopyasını silme, yetkisiz istek yok.

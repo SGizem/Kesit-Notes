@@ -22,7 +22,7 @@ export async function saveNote(id: string, patch: Partial<Pick<Note, 'title' | '
 }
 
 export async function deleteNote(id: string) {
-    await db.transaction('rw', db.notes, db.clips, async () => {
+    await db.transaction('rw', db.notes, db.clips, db.tombstones, async () => {
         await db.notes.delete(id);
         const linked = await db.clips.where('noteIds').equals(id).toArray();
         for (const c of linked) {

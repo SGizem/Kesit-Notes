@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { liveQuery } from 'dexie';
 import type { Clip } from '../db/db';
 import { db } from '../db/db';
-import { createClipIfMissing, patchClip } from '../db/clips';
+import { createClipIfMissing, deleteClip, patchClip } from '../db/clips';
 
 /**
  * Eklenti ↔ uygulama köprüsü.
@@ -47,7 +47,7 @@ async function applyOps(ops: Op[]) {
         try {
             if (op.op === 'put') await createClipIfMissing(op.clip);
             else if (op.op === 'patch') await patchClip(op.id, op.patch);
-            else if (op.op === 'delete') await db.clips.delete(op.id);
+            else if (op.op === 'delete') await deleteClip(op.id);
             done.push(op.opId);
         } catch (err) {
             // Onaylanmayan işlem kuyrukta kalır, bir sonraki çekişte tekrar denenir.
