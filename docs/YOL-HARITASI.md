@@ -95,9 +95,9 @@ NewProjects/
 | **2** | Komut paleti (Ctrl+K), etiketler, sayfaya dönünce yeniden çizme, Chrome yan paneli, kesit dışa aktarma (Markdown) | ✅ |
 | **3** | Dosyalar: PDF (görüntüle + altını çiz → kesit), DOCX (düzenle + dışa aktar), XLSX (tablo düzenle), TXT/MD | ✅ |
 | **4** | Kesit'e sor: kendi kesitlerin üzerinden kaynaklı sohbet. Ücretsiz yerel yapay zeka (Ollama / LM Studio), yoksa yapay zekasız mod; Claude isteğe bağlı | ⏸ Şimdilik kapalı |
-| **5a** | Yayına alma: Cloudflare Pages + Edge Add-ons (ücretsiz) | 🔧 Hazır, hesap adımları bekliyor |
+| **5a** | Yayına alma: Vercel + Edge Add-ons (ücretsiz) | ✅ Yayında (site: kesit-notes.vercel.app, eklenti: Edge Add-ons, 5 Aralık 2026) |
 | **5b** | Tanıtım sayfası + Google ile giriş (hesap başına ayrı veri) | 🔧 Hazır, Supabase kurulumu bekliyor |
-| **5c** | Cihazlar arası senkron (isteğe bağlı) | 🔧 Hazır, Supabase'te tablo kurulumu bekliyor |
+| **5c** | Cihazlar arası senkron (isteğe bağlı) | ✅ Yayında |
 | **5d** | Telefondan kesit alma: siteyi kurulabilir yapma, Android'de Paylaş → Kesit | ⏳ Sıradaki |
 
 ### Faz 1'de biten

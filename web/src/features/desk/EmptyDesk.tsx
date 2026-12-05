@@ -44,14 +44,29 @@ export function EmptyDesk() {
     );
 }
 
-const HIDE_NOTE_KEY = 'kesit-eklenti-notu-gizli';
+// Not metni değişince yeni anahtar: "yakında" notunu kapatanlar mağaza bağlantısını yine görsün.
+const HIDE_NOTE_KEY = 'kesit-eklenti-notu-gizli-2';
 
 /** Eklenti yokken: yayındaki sitede ziyaretçiye sakin bir not, yerelde geliştirici için kurulum adımları. */
 export function ExtensionBanner() {
     return import.meta.env.DEV ? <DevExtensionBanner /> : <ExtensionNote />;
 }
 
+type Browser = 'edge' | 'other' | 'phone';
+
+/** Masaüstü Edge'in kimliğinde "Edg/" geçer; telefondaki Edge "EdgA/" ya da "EdgiOS/" yazar. */
+function detectBrowser(): Browser {
+    const ua = navigator.userAgent;
+    const mobile = (navigator as Navigator & { userAgentData?: { mobile?: boolean } }).userAgentData?.mobile;
+    // iPad masaüstü kimliğiyle gelir; dokunmatik Mac olmadığı için ekran noktası sayısından anlaşılır.
+    if (mobile || /Android|iPhone|iPad|iPod|Mobi/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+        return 'phone';
+    }
+    return /\bEdg\//.test(ua) ? 'edge' : 'other';
+}
+
 function ExtensionNote() {
+    const [browser] = useState(detectBrowser);
     const [hidden, setHidden] = useState(() => {
         try {
             return localStorage.getItem(HIDE_NOTE_KEY) === '1';
@@ -59,7 +74,8 @@ function ExtensionNote() {
             return false;
         }
     });
-    if (hidden) return null;
+    // Telefonda eklenti de sağ tık da yok; not yalnızca kafa karıştırır.
+    if (hidden || browser === 'phone') return null;
 
     const hide = () => {
         setHidden(true);
@@ -70,22 +86,31 @@ function ExtensionNote() {
         }
     };
 
+    const store = BRAND.extensionStore;
     return (
         <div className="note">
             <PuzzlePiece size={18} weight="bold" className="note__icon" />
             <p className="note__text">
-                {BRAND.extensionStore ? (
-                    <>
-                        Sayfalarda sağ tıkla kaydetmek için{' '}
-                        <a href={BRAND.extensionStore} target="_blank" rel="noreferrer">
-                            {BRAND.name} eklentisini kur
-                        </a>
-                        .
-                    </>
-                ) : (
+                {!store ? (
                     <>
                         <b>Sağ tıkla kaydetme</b> için tarayıcı eklentisi yakında. Şimdilik aşağıdaki kutuya
                         yazıp yapıştırarak kesit alabilirsin.
+                    </>
+                ) : browser === 'edge' ? (
+                    <>
+                        Sayfalarda sağ tıkla kaydetmek için{' '}
+                        <a href={store} target="_blank" rel="noreferrer">
+                            {BRAND.name} eklentisini kur
+                        </a>
+                        . Kurunca bu sekmeyi yenile.
+                    </>
+                ) : (
+                    <>
+                        <b>Sağ tıkla kaydetme</b> eklentisi şimdilik yalnızca{' '}
+                        <a href={store} target="_blank" rel="noreferrer">
+                            Microsoft Edge
+                        </a>{' '}
+                        için var. Bu tarayıcıda aşağıdaki kutuya yazıp yapıştırarak kesit alabilirsin.
                     </>
                 )}
             </p>

@@ -4,8 +4,8 @@ export const BRAND = {
     tagline: 'altını çizdiğin her şey',
     /** Sorular ve geri bildirim (gizlilik sayfası, mağaza ilanı). */
     support: 'https://github.com/SGizem/Kesit-Notes/issues',
-    /** Eklentinin mağaza sayfası. Boşken yayındaki sitede "yakında" yazar; yayımlanınca buraya yaz. */
-    extensionStore: '',
+    /** Eklentinin mağaza sayfası (şimdilik yalnızca Edge; Chrome mağazası ücretli). Boşken sitede "yakında" yazar. */
+    extensionStore: 'https://microsoftedge.microsoft.com/addons/detail/kesit/fnndpiblaokoljojofeallghncgfbmnh',
 } as const;
 
 /**
